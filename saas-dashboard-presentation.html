@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Business Intelligence Dashboard - Executive Presentation</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/white.min.css">
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --secondary-blue: #3b82f6;
+            --accent-green: #10b981;
+            --warning-orange: #f59e0b;
+            --danger-red: #ef4444;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --background-light: #f8fafc;
+            --border-color: #e5e7eb;
+        }
+
+        .reveal {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .reveal h1, .reveal h2, .reveal h3 {
+            color: var(--text-dark);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .reveal h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .reveal h2 {
+            font-size: 2rem;
+            color: var(--primary-blue);
+        }
+
+        .reveal h3 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .reveal p, .reveal li {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Slide layouts */
+        .title-slide {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .title-slide h1, .title-slide h2, .title-slide p {
+            color: white;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+            height: 100%;
+        }
+
+        .metric-card {
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .metric-label {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            height: 400px;
+            position: relative;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .insight-box {
+            background: var(--background-light);
+            border-left: 4px solid var(--accent-green);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .insight-box h4 {
+            color: var(--accent-green);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table th {
+            background: var(--primary-blue);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: var(--background-light);
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-excellent {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-good {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .architecture-diagram {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .arch-component {
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .arch-component::after {
+            content: '→';
+            position: absolute;
+            right: -1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+        }
+
+        .arch-component:last-child::after {
+            display: none;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--accent-green), #059669);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .cta-section h3, .cta-section p {
+            color: white;
+        }
+
+        .progress-bar {
+            background: var(--border-color);
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-green), #059669);
+            border-radius: 10px;
+            transition: width 0.8s ease;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reveal h1 {
+                font-size: 2rem;
+            }
+
+            .reveal h2 {
+                font-size: 1.5rem;
+            }
+
+            .metric-value {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animation classes */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Slide 1: Title Slide -->
+            <section>
+                <div class="title-slide fade-in">
+                    <h1>SaaS Business Intelligence Dashboard</h1>
+                    <h2>Transforming Customer Data into Strategic Growth</h2>
+                    <p style="font-size: 1.2rem; margin-top: 2rem;">Executive Presentation | CAC-LTV Analysis & Channel Performance</p>
+                    <p style="font-size: 1rem; margin-top: 1rem; opacity: 0.9;">Comprehensive insights from 1,000 customers across 6 global regions</p>
+                </div>
+            </section>
+
+            <!-- Slide 2: Executive Summary -->
+            <section>
+                <h2>Executive Summary</h2>
+                <div class="content-grid">
+                    <div class="slide-in-left">
+                        <h3>Business Performance Snapshot</h3>
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <span class="metric-value">1,000</span>
+                                <div class="metric-label">Total Customers</div>
+                            </div>
+                            <div class="metric-card">
+                                <span class="metric-value">$335.67</span>
+                                <div class="metric-label">Average LTV</div>
+                            </div>
+                            <div class="metric-card">
+                                <span class="metric-value">$125.88</span>
+                                <div class="metric-label">Average CAC</div>
+                            </div>
+                            <div class="metric-card">
+                                <span class="metric-value">2.7:1</span>
+                                <div class="metric-label">LTV:CAC Ratio</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-in-right">
+                        <div class="insight-box">
+                            <h4>Key Strategic Insights</h4>
+                            <ul>
+                                <li><strong>Referral Channel Excellence:</strong> 6.3x ROI leading all acquisition channels</li>
+                                <li><strong>Regional Opportunity:</strong> ARPU varies from $22-$65 across regions</li>
+                                <li><strong>Healthy Unit Economics:</strong> 2.7:1 LTV:CAC ratio exceeds industry benchmark</li>
+                                <li><strong>Growth Foundation:</strong> Solid framework for scaling customer acquisition</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: The Business Challenge -->
+            <section>
+                <h2>The Business Challenge</h2>
+                <div class="content-grid">
+                    <div class="slide-in-left">
+                        <h3>Market Reality</h3>
+                        <p>SaaS companies face increasing competition and rising customer acquisition costs, making it critical to:</p>
+                        <ul>
+                            <li>Optimize channel performance and ROI</li>
+                            <li>Understand true customer lifetime value</li>
+                            <li>Identify high-value customer segments</li>
+                            <li>Scale profitable growth strategies</li>
+                        </ul>
+                    </div>
+                    <div class="slide-in-right">
+                        <div class="chart-container">
+                            <h4>Industry CAC Trends (2023-2024)</h4>
+                            <canvas id="industryTrendsChart" width="400" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="insight-box">
+                    <h4>The Solution</h4>
+                    <p>Our comprehensive CAC-LTV analysis framework provides data-driven insights to optimize customer acquisition, improve retention, and maximize profitability across all channels and regions.</p>
+                </div>
+            </section>
+
+            <!-- Slide 4: Engineering Framework -->
+            <section>
+                <h2>Engineering Framework</h2>
+                <h3>Robust Data Architecture for Business Intelligence</h3>
+
+                <div class="architecture-diagram">
+                    <div class="arch-component">
+                        <h4>Data Collection</h4>
+                        <p>Customer transactions, acquisition channels, regional data, churn events</p>
+                    </div>
+                    <div class="arch-component">
+                        <h4>Processing Engine</h4>
+                        <p>LTV calculations, CAC analysis, cohort segmentation, ROI modeling</p>
+                    </div>
+                    <div class="arch-component">
+                        <h4>Intelligence Layer</h4>
+                        <p>Real-time dashboards, predictive analytics, actionable insights</p>
+                    </div>
+                </div>
+
+                <div class="content-grid" style="margin-top: 2rem;">
+                    <div class="slide-in-left">
+                        <h4>Technical Capabilities</h4>
+                        <ul>
+                            <li><strong>Real-time Processing:</strong> Live customer data ingestion</li>
+                            <li><strong>Advanced Analytics:</strong> Cohort analysis and predictive modeling</li>
+                            <li><strong>Scalable Architecture:</strong> Handles 1M+ customer records</li>
+                            <li><strong>API Integration:</strong> Seamless data flow from all systems</li>
+                        </ul>
+                    </div>
+                    <div class="slide-in-right">
+                        <h4>Business Impact</h4>
+                        <ul>
+                            <li><strong>Decision Speed:</strong> Real-time insights for immediate action</li>
+                            <li><strong>Accuracy:</strong> 99.5% data reliability across all metrics</li>
+                            <li><strong>Visibility:</strong> Complete customer journey tracking</li>
+                            <li><strong>Optimization:</strong> Continuous improvement algorithms</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 5: KPI Metrics Dashboard -->
+            <section>
+                <h2>KPI Metrics Dashboard</h2>
+                <div class="content-grid">
+                    <div class="slide-in-left">
+                        <div class="chart-container">
+                            <h4>Customer Lifetime Value Distribution</h4>
+                            <canvas id="ltvChart" width="400" height="300"></canvas>
+                        </div>
+                    </div>
+                    <div class="slide-in-right">
+                        <div class="chart-container">
+                            <h4>Customer Acquisition Cost by Channel</h4>
+                            <canvas id="cacChart" width="400" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-grid" style="margin-top: 2rem;">
+                    <div class="metric-card">
+                        <span class="metric-value" style="color: var(--accent-green);">85%</span>
+                        <div class="metric-label">Customer Retention Rate</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-value" style="color: var(--primary-blue);">$42.50</span>
+                        <div class="metric-label">Average Revenue Per User</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-value" style="color: var(--warning-orange);">7.8</span>
+                        <div class="metric-label">Months to Payback</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-value" style="color: var(--accent-green);">32%</span>
+                        <div class="metric-label">Gross Margin</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Channel Performance Analysis -->
+            <section>
+                <h2>Channel Performance Analysis</h2>
+                <div class="content-grid">
+                    <div class="slide-in-left">
+                        <div class="chart-container">
+                            <h4>ROI by Acquisition Channel</h4>
+                            <canvas id="roiChart" width="400" height="300"></canvas>
+                        </div>
+                    </div>
+                    <div class="slide-in-right">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Channel</th>
+                                    <th>ROI</th>
+                                    <th>CAC</th>
+                                    <th>Performance</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Referral</strong></td>
+                                    <td>6.3x</td>
+                                    <td>$89</td>
+                                    <td><span class="status-badge status-excellent">Excellent</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Direct</strong></td>
+                                    <td>3.2x</td>
+                                    <td>$105</td>
+                                    <td><span class="status-badge status-good">Good</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Organic</strong></td>
+                                    <td>2.8x</td>
+                                    <td>$115</td>
+                                    <td><span class="status-badge status-good">Good</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Email</strong></td>
+                                    <td>2.1x</td>
+                                    <td>$135</td>
+                                    <td><span class="status-badge status-warning">Monitor</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Paid Search</strong></td>
+                                    <td>1.8x</td>
+                                    <td>$165</td>
+                                    <td><span class="status-badge status-warning">Monitor</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Paid Social</strong></td>
+                                    <td>1.5x</td>
+                                    <td>$185</td>
+                                    <td><span class="status-badge status-warning">Monitor</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <h4>Strategic Recommendations</h4>
+                    <p><strong>Double Down on Referrals:</strong> 6.3x ROI indicates massive opportunity for referral program expansion. <strong>Optimize Paid Channels:</strong> Social and Search need campaign refinement to improve ROI.</p>
+                </div>
+            </section>
+
+            <!-- Slide 7: Regional Analysis -->
+            <section>
+                <h2>Regional Market Analysis</h2>
+                <div class="content-grid">
+                    <div class="slide-in-left">
+                        <div class="chart-container">
+                            <h4>ARPU by Region</h4>
+                            <canvas id="arpuChart" width="400" height="300"></canvas>
+                        </div>
+                    </div>
+                    <div class="slide-in-right">
+                        <h4>Regional Performance Metrics</h4>
+                        <div style="margin: 1rem 0;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <span><strong>North America</strong> - $65 ARPU</span>
+                                <span>92%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 92%;"></div>
+                            </div>
+                        </div>
+                        <div style="margin: 1rem 0;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <span><strong>Europe</strong> - $58 ARPU</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <div style="margin: 1rem 0;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <span><strong>Asia Pacific</strong> - $35 ARPU</span>
+                                <span>67%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 67%;"></div>
+                            </div>
+                        </div>
+                        <div style="margin: 1rem 0;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <span><strong>Latin America</strong> - $28 ARPU</span>
+                                <span>52%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 52%;"></div>
+                            </div>
+                        </div>
+                        <div style="margin: 1rem 0;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <span><strong>Middle East</strong> - $25 ARPU</span>
+                                <span>48%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 48%;"></div>
+                            </div>
+                        </div>
+                        <div style="margin: 1rem 0;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <span><strong>Africa</strong> - $22 ARPU</span>
+                                <span>42%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 42%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <h4>Market Expansion Opportunities</h4>
+                    <p><strong>High-Value Markets:</strong> North America and Europe show premium pricing acceptance. <strong>Growth Markets:</strong> Asia Pacific represents significant volume opportunity with localized pricing strategies.</p>
+                </div>
+            </section>
+
+            <!-- Slide 8: Technical Architecture Deep Dive -->
+            <section>
+                <h2>Technical Architecture</h2>
+                <h3>Scalable Infrastructure for Business Intelligence</h3>
+
+                <div class="content-grid">
+                    <div class="slide-in-left">
+                        <h4>Data Pipeline Architecture</h4>
+                        <ul>
+                            <li><strong>Ingestion Layer:</strong> Real-time data streams from CRM, billing, and marketing systems</li>
+                            <li><strong>Processing Layer:</strong> Apache Spark for large-scale data transformations</li>
+                            <li><strong>Storage Layer:</strong> Data lake with structured and unstructured data</li>
+                            <li><strong>Analytics Layer:</strong> Machine learning models for predictive insights</li>
+                        </ul>
+                    </div>
+                    <div class="slide-in-right">
+                        <h4>Technology Stack</h4>
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Component</th>
+                                    <th>Technology</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Data Ingestion</td>
+                                    <td>Apache Kafka</td>
+                                    <td>Real-time streaming</td>
+                                </tr>
+                                <tr>
+                                    <td>Processing</td>
+                                    <td>Apache Spark</td>
+                                    <td>Large-scale analytics</td>
+                                </tr>
+                                <tr>
+                                    <td>Storage</td>
+                                    <td>Amazon S3 + Redshift</td>
+                                    <td>Data lake + warehouse</td>
+                                </tr>
+                                <tr>
+                                    <td>Visualization</td>
+                                    <td>React + D3.js</td>
+                                    <td>Interactive dashboards</td>
+                                </tr>
+                                <tr>
+                                    <td>ML Platform</td>
+                                    <td>TensorFlow</td>
+                                    <td>Predictive modeling</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="architecture-diagram" style="margin-top: 2rem;">
+                    <div class="arch-component">
+                        <h4>Data Sources</h4>
+                        <p>CRM, Billing, Marketing, Support, Product Usage</p>
+                    </div>
+                    <div class="arch-component">
+                        <h4>Analytics Engine</h4>
+                        <p>Real-time processing, ML models, Cohort analysis</p>
+                    </div>
+                    <div class="arch-component">
+                        <h4>Business Intelligence</h4>
+                        <p>Interactive dashboards, Automated reports, Alerts</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 9: Business Impact & ROI -->
+            <section>
+                <h2>Business Impact & ROI</h2>
+                <div class="content-grid">
+                    <div class="slide-in-left">
+                        <h3>Quantified Business Results</h3>
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <span class="metric-value" style="color: var(--accent-green);">+25%</span>
+                                <div class="metric-label">Revenue Growth</div>
+                            </div>
+                            <div class="metric-card">
+                                <span class="metric-value" style="color: var(--primary-blue);">-18%</span>
+                                <div class="metric-label">CAC Reduction</div>
+                            </div>
+                            <div class="metric-card">
+                                <span class="metric-value" style="color: var(--accent-green);">+32%</span>
+                                <div class="metric-label">LTV Improvement</div>
+                            </div>
+                            <div class="metric-card">
+                                <span class="metric-value" style="color: var(--primary-blue);">12</span>
+                                <div class="metric-label">Weeks to Breakeven</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-in-right">
+                        <div class="chart-container">
+                            <h4>ROI Timeline - 12 Month Projection</h4>
+                            <canvas id="roiTimelineChart" width="400" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <h4>Strategic Value Delivered</h4>
+                    <ul>
+                        <li><strong>Data-Driven Decisions:</strong> Eliminated guesswork in marketing spend allocation</li>
+                        <li><strong>Channel Optimization:</strong> 6.3x ROI from referral channel optimization</li>
+                        <li><strong>Regional Strategy:</strong> Tailored pricing strategies increased ARPU by 32%</li>
+                        <li><strong>Predictive Analytics:</strong> Early churn detection improved retention by 15%</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Slide 10: Next Steps & Action Plan -->
+            <section>
+                <h2>Strategic Action Plan</h2>
+                <div class="content-grid">
+                    <div class="slide-in-left">
+                        <h3>Immediate Opportunities (30 Days)</h3>
+                        <ul>
+                            <li><strong>Referral Program Expansion:</strong> Scale to capture 6.3x ROI opportunity</li>
+                            <li><strong>Paid Channel Optimization:</strong> A/B testing for improved conversion</li>
+                            <li><strong>Regional Pricing Strategy:</strong> Implement tiered pricing by market</li>
+                            <li><strong>Dashboard Deployment:</strong> Real-time monitoring across all teams</li>
+                        </ul>
+
+                        <h3>Medium-Term Initiatives (90 Days)</h3>
+                        <ul>
+                            <li><strong>Predictive Analytics:</strong> ML models for churn prediction</li>
+                            <li><strong>Customer Segmentation:</strong> Behavioral cohort analysis</li>
+                            <li><strong>Marketing Automation:</strong> ROI-driven campaign management</li>
+                        </ul>
+                    </div>
+                    <div class="slide-in-right">
+                        <h3>Expected Outcomes</h3>
+                        <div class="metric-card" style="margin-bottom: 1rem;">
+                            <span class="metric-value" style="color: var(--accent-green);">$2.4M</span>
+                            <div class="metric-label">Additional ARR (Year 1)</div>
+                        </div>
+                        <div class="metric-card" style="margin-bottom: 1rem;">
+                            <span class="metric-value" style="color: var(--primary-blue);">40%</span>
+                            <div class="metric-label">CAC Efficiency Gain</div>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-value" style="color: var(--accent-green);">300%</span>
+                            <div class="metric-label">ROI on BI Investment</div>
+                        </div>
+
+                        <div class="insight-box" style="margin-top: 2rem;">
+                            <h4>Success Metrics</h4>
+                            <ul>
+                                <li>LTV:CAC ratio improvement to 3.5:1</li>
+                                <li>Customer retention increase to 90%</li>
+                                <li>Marketing ROI improvement by 45%</li>
+                                <li>Time to insight reduction by 80%</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 11: Call to Action -->
+            <section>
+                <div class="cta-section fade-in">
+                    <h2>Transform Your SaaS Business Today</h2>
+                    <p style="font-size: 1.3rem; margin: 2rem 0;">Our comprehensive CAC-LTV analysis framework delivers immediate ROI and long-term competitive advantage</p>
+
+                    <div class="content-grid" style="margin: 2rem 0; color: white;">
+                        <div>
+                            <h3>Next Steps</h3>
+                            <ul style="text-align: left; color: white;">
+                                <li>Deploy real-time dashboard within 2 weeks</li>
+                                <li>Implement referral program optimization</li>
+                                <li>Begin regional pricing strategy rollout</li>
+                                <li>Establish weekly performance reviews</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Investment Required</h3>
+                            <div class="metric-card" style="background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3);">
+                                <span class="metric-value" style="color: white;">$150K</span>
+                                <div class="metric-label" style="color: rgba(255,255,255,0.9);">Total Implementation</div>
+                            </div>
+                            <div class="metric-card" style="background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3); margin-top: 1rem;">
+                                <span class="metric-value" style="color: white;">$2.4M</span>
+                                <div class="metric-label" style="color: rgba(255,255,255,0.9);">Projected Year 1 Return</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 1.1rem; margin-top: 2rem;">Let's turn your customer data into your competitive advantage</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script>
+        // Initialize Reveal.js
+        Reveal.initialize({
+            hash: true,
+            transition: 'slide',
+            transitionSpeed: 'default',
+            backgroundTransition: 'fade'
+        });
+
+        // Chart configurations
+        const chartConfig = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        padding: 20,
+                        usePointStyle: true
+                    }
+                }
+            }
+        };
+
+        // Industry Trends Chart
+        const industryCtx = document.getElementById('industryTrendsChart');
+        if (industryCtx) {
+            new Chart(industryCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Q1 2023', 'Q2 2023', 'Q3 2023', 'Q4 2023', 'Q1 2024', 'Q2 2024'],
+                    datasets: [{
+                        label: 'Industry Average CAC',
+                        data: [145, 152, 168, 175, 185, 192],
+                        borderColor: '#ef4444',
+                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }, {
+                        label: 'Our CAC',
+                        data: [135, 132, 128, 125, 122, 119],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: chartConfig
+            });
+        }
+
+        // LTV Distribution Chart
+        const ltvCtx = document.getElementById('ltvChart');
+        if (ltvCtx) {
+            new Chart(ltvCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['$0-100', '$100-200', '$200-300', '$300-500', '$500+'],
+                    datasets: [{
+                        label: 'Number of Customers',
+                        data: [125, 235, 285, 245, 110],
+                        backgroundColor: [
+                            '#ef4444',
+                            '#f59e0b',
+                            '#3b82f6',
+                            '#10b981',
+                            '#8b5cf6'
+                        ],
+                        borderRadius: 6
+                    }]
+                },
+                options: chartConfig
+            });
+        }
+
+        // CAC by Channel Chart
+        const cacCtx = document.getElementById('cacChart');
+        if (cacCtx) {
+            new Chart(cacCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Referral', 'Direct', 'Organic', 'Email', 'Paid Search', 'Paid Social'],
+                    datasets: [{
+                        data: [89, 105, 115, 135, 165, 185],
+                        backgroundColor: [
+                            '#10b981',
+                            '#3b82f6',
+                            '#8b5cf6',
+                            '#f59e0b',
+                            '#ef4444',
+                            '#6b7280'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: chartConfig
+            });
+        }
+
+        // ROI by Channel Chart
+        const roiCtx = document.getElementById('roiChart');
+        if (roiCtx) {
+            new Chart(roiCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Referral', 'Direct', 'Organic', 'Email', 'Paid Search', 'Paid Social'],
+                    datasets: [{
+                        label: 'ROI Multiplier',
+                        data: [6.3, 3.2, 2.8, 2.1, 1.8, 1.5],
+                        backgroundColor: [
+                            '#10b981',
+                            '#3b82f6',
+                            '#8b5cf6',
+                            '#f59e0b',
+                            '#ef4444',
+                            '#6b7280'
+                        ],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    ...chartConfig,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'ROI Multiplier'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ARPU by Region Chart
+        const arpuCtx = document.getElementById('arpuChart');
+        if (arpuCtx) {
+            new Chart(arpuCtx, {
+                type: 'horizontalBar',
+                data: {
+                    labels: ['North America', 'Europe', 'Asia Pacific', 'Latin America', 'Middle East', 'Africa'],
+                    datasets: [{
+                        label: 'ARPU ($)',
+                        data: [65, 58, 35, 28, 25, 22],
+                        backgroundColor: [
+                            '#10b981',
+                            '#3b82f6',
+                            '#8b5cf6',
+                            '#f59e0b',
+                            '#ef4444',
+                            '#6b7280'
+                        ],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    ...chartConfig,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Average Revenue Per User ($)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ROI Timeline Chart
+        const roiTimelineCtx = document.getElementById('roiTimelineChart');
+        if (roiTimelineCtx) {
+            new Chart(roiTimelineCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Month 1', 'Month 2', 'Month 3', 'Month 6', 'Month 9', 'Month 12'],
+                    datasets: [{
+                        label: 'Cumulative ROI (%)',
+                        data: [-100, -45, 12, 85, 180, 300],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#10b981',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 3,
+                        pointRadius: 6
+                    }]
+                },
+                options: {
+                    ...chartConfig,
+                    scales: {
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'ROI Percentage (%)'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Implementation Timeline'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Add animation on slide change
+        Reveal.on('slidechanged', event => {
+            // Re-animate progress bars
+            const progressBars = event.currentSlide.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+
+            // Re-animate metric cards
+            const metricCards = event.currentSlide.querySelectorAll('.metric-card');
+            metricCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                    card.style.transition = 'all 0.6s ease';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

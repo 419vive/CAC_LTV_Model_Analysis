@@ -1,0 +1,314 @@
+/* Enhanced Presentation Styles for SaaS Dashboard */
+
+/* Advanced animations and transitions */
+@keyframes slideInFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Enhanced metric card animations */
+.metric-card {
+    animation: slideInFromBottom 0.8s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.8s ease;
+}
+
+.metric-card:hover::before {
+    left: 100%;
+}
+
+/* Enhanced chart containers */
+.chart-container {
+    animation: scaleIn 0.8s ease-out;
+    position: relative;
+}
+
+.chart-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: linear-gradient(45deg, var(--primary-blue), var(--accent-green)) border-box;
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.chart-container:hover::after {
+    opacity: 1;
+}
+
+/* Enhanced table styling */
+.comparison-table {
+    animation: slideInFromTop 0.8s ease-out;
+}
+
+.comparison-table tbody tr {
+    transition: all 0.3s ease;
+}
+
+.comparison-table tbody tr:hover {
+    background: linear-gradient(45deg, rgba(37, 99, 235, 0.05), rgba(16, 185, 129, 0.05));
+    transform: translateX(5px);
+}
+
+/* Enhanced progress bars */
+.progress-bar {
+    position: relative;
+    background: linear-gradient(45deg, #e5e7eb, #f3f4f6);
+}
+
+.progress-fill {
+    position: relative;
+    background: linear-gradient(90deg, var(--accent-green), #059669, var(--primary-blue));
+    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Enhanced status badges */
+.status-badge {
+    position: relative;
+    overflow: hidden;
+    animation: slideInFromBottom 0.6s ease-out;
+}
+
+.status-badge::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.6s ease;
+}
+
+.status-badge:hover::before {
+    left: 100%;
+}
+
+/* Enhanced insight boxes */
+.insight-box {
+    animation: slideInFromTop 0.8s ease-out;
+    position: relative;
+    background: linear-gradient(135deg, var(--background-light), #ffffff);
+    border-left: 4px solid;
+    border-image: linear-gradient(45deg, var(--accent-green), var(--primary-blue)) 1;
+}
+
+.insight-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.02), rgba(37, 99, 235, 0.02));
+    border-radius: 8px;
+    z-index: -1;
+}
+
+/* Enhanced architecture components */
+.arch-component {
+    animation: scaleIn 0.8s ease-out;
+    position: relative;
+    background: linear-gradient(135deg, #ffffff, var(--background-light));
+    border: 2px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.arch-component:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    border-color: var(--primary-blue);
+}
+
+.arch-component::after {
+    font-weight: bold;
+    color: var(--primary-blue);
+    text-shadow: 0 2px 4px rgba(37, 99, 235, 0.3);
+    animation: pulse 2s infinite;
+}
+
+/* Enhanced CTA section */
+.cta-section {
+    animation: slideInFromBottom 1s ease-out;
+    position: relative;
+    background: linear-gradient(135deg, var(--accent-green), #059669, var(--primary-blue));
+    box-shadow: 0 20px 40px rgba(16, 185, 129, 0.3);
+}
+
+.cta-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    border-radius: 12px;
+    opacity: 0.3;
+}
+
+/* Enhanced title slide */
+.title-slide {
+    animation: slideInFromTop 1.2s ease-out;
+    position: relative;
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue), var(--accent-green));
+    box-shadow: 0 20px 40px rgba(37, 99, 235, 0.4);
+}
+
+.title-slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.1) 0%, transparent 50%);
+    border-radius: 12px;
+}
+
+/* Responsive enhancements */
+@media (max-width: 768px) {
+    .metric-card {
+        padding: 1rem;
+    }
+
+    .metric-value {
+        font-size: 2rem;
+    }
+
+    .chart-container {
+        height: 300px;
+        padding: 1rem;
+    }
+
+    .comparison-table {
+        font-size: 0.9rem;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+        padding: 0.75rem;
+    }
+}
+
+/* Print styles */
+@media print {
+    .reveal {
+        background: white;
+    }
+
+    .metric-card,
+    .chart-container,
+    .insight-box {
+        border: 1px solid #ddd;
+        break-inside: avoid;
+    }
+
+    .title-slide,
+    .cta-section {
+        background: #f8f9fa !important;
+        color: #333 !important;
+    }
+}
+
+/* Accessibility enhancements */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus indicators for keyboard navigation */
+.metric-card:focus,
+.arch-component:focus,
+button:focus {
+    outline: 3px solid var(--accent-green);
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .metric-card,
+    .chart-container,
+    .insight-box {
+        border-width: 3px;
+        border-color: #000;
+    }
+
+    .status-badge {
+        border: 2px solid currentColor;
+    }
+}

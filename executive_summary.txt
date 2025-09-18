@@ -1,0 +1,78 @@
+===========================================================
+PROJECT: CAC & LTV MODEL ANALYSIS - YOUR DATA
+===========================================================
+
+EXECUTIVE SUMMARY:
+
+This analysis evaluates Customer Acquisition Cost (CAC), Lifetime Value (LTV),
+and retention dynamics for a SaaS business operating across six global regions.
+Using your dataset of 1,000 customers, we assess unit economics and identify
+optimization opportunities for sustainable growth.
+
+KEY FINDINGS:
+
+CUSTOMER ACQUISITION COSTS:
+- Average total CAC: $125.88 (marketing + sales spend)
+- CAC ranges from $52.91 (Referral) to $237.52 (Paid Search)
+- Referral and Organic channels are most cost-effective (<$80 CAC)
+- Paid Search and Paid Social are most expensive (>$180 CAC)
+
+LIFETIME VALUE:
+- Average LTV: $335.67 across all customers
+- LTV by channel ranges from $323 (Paid Search) to $347 (Paid Social)
+- LTV values are relatively consistent across channels (±7% variation)
+
+LTV:CAC RATIOS (Unit Economics):
+- Best ratio: Referral at 6.3x (excellent ROI)
+- Organic Search: 4.4x (strong performance)
+- Direct: 3.6x (healthy)
+- Email: 3.0x (acceptable)
+- Paid Social: 1.9x (needs improvement)
+- Worst ratio: Paid Search at 1.4x (marginal profitability)
+
+REGIONAL PERFORMANCE:
+- ARPU ranges from $21.64 (Africa) to $65.38 (Europe)
+- Europe shows highest monetization potential
+- North America: $52.59 ARPU
+- Middle East: $49.54 ARPU
+- Asia Pacific: $40.36 ARPU
+- Latin America: $30.69 ARPU
+
+RETENTION METRICS:
+- Overall retention rate: 54.4%
+- Churn rate: 45.6% of customers
+- Average customer lifetime: 6.6 months for churned customers
+- Active customers assumed at 12-month lifetime
+
+RECOMMENDATIONS:
+
+1. CHANNEL OPTIMIZATION:
+   - Increase investment in Referral programs (6.3x ROI)
+   - Scale Organic Search efforts (4.4x ROI)
+   - Reduce or optimize Paid Search spend (only 1.4x ROI)
+
+2. REGIONAL STRATEGY:
+   - Focus growth efforts on Europe (highest ARPU)
+   - Develop tailored pricing for Africa/LatAm markets
+   - Consider premium offerings for North America/Europe
+
+3. RETENTION IMPROVEMENTS:
+   - With 45.6% churn, retention programs are critical
+   - Focus on extending customer lifetime beyond 6.6 months
+   - Implement engagement strategies for months 3-6 (highest churn period)
+
+4. UNIT ECONOMICS:
+   - Overall LTV:CAC ratio of 2.7x indicates sustainable business
+   - Aim to improve Paid Social and Paid Search efficiency
+   - Maintain excellence in Referral and Organic channels
+
+CONCLUSION:
+
+Your SaaS business shows healthy unit economics with a 2.7x LTV:CAC ratio.
+The key opportunities lie in channel optimization (favoring Referral and
+Organic over Paid Search) and retention improvements. Regional expansion
+should prioritize high-ARPU markets like Europe while developing appropriate
+strategies for emerging markets.
+
+Note: Analysis based on 1,000 customer records with calculated LTV using
+75% gross margin assumption and derived churn rates from actual data.
